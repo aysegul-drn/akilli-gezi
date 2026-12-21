@@ -1,0 +1,2 @@
+# Kabuk betikleri Linux konteynerlerinde (bash) çalışır; Windows'ta CRLF'ye dönüşmemeli.
+*.sh text eol=lf
