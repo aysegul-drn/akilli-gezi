@@ -45,7 +45,7 @@ Ayrıntılı kurallar: `.cursor/rules/` klasörü.
 | Faz | Başlık | Dosya | Durum |
 |---|---|---|---|
 | 1 | Proje İskeleti, Docker Compose ve CI/CD Temeli | [faz-1.md](roadmap/faz-1.md) | [ ] |
-| 2 | Veritabanı: PostgreSQL + PostGIS, Şema ve İndeksler | [faz-2.md](roadmap/faz-2.md) | [ ] |
+| 2 | Veritabanı: PostgreSQL + PostGIS, Şema ve İndeksler | [faz-2.md](roadmap/faz-2.md) | [~] |
 | 3 | Kimlik Doğrulama ve Oturum Güvenliği | [faz-3.md](roadmap/faz-3.md) | [ ] |
 | 4 | Harita ve Rota Motoru (OSRM) | [faz-4.md](roadmap/faz-4.md) | [ ] |
 | 5 | Koridor POI Servisi (`ST_DWithin`) | [faz-5.md](roadmap/faz-5.md) | [ ] |
