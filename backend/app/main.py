@@ -1,6 +1,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -8,6 +9,7 @@ from pydantic import BaseModel
 from app.api.cookies import CSRF_HEADER_NAME
 from app.api.errors import register_exception_handlers
 from app.api.v1.auth import router as auth_router
+from app.api.v1.routes import router as routes_router
 from app.core.cache import create_redis
 from app.core.config import get_settings
 from app.db.session import create_engine, create_session_factory
@@ -31,9 +33,15 @@ def create_app() -> FastAPI:
         application.state.session_factory = create_session_factory(engine)
         redis = create_redis(settings)
         application.state.redis = redis
+        # OSRM istemcisi: tek HTTP havuzu; zaman aşımı yapılandırılabilir (olay döngüsü bloklanmaz).
+        http = httpx.AsyncClient(
+            timeout=httpx.Timeout(settings.osrm_timeout_seconds, connect=2.0),
+        )
+        application.state.http = http
         try:
             yield
         finally:
+            await http.aclose()
             await redis.aclose()
             await engine.dispose()
 
@@ -58,6 +66,7 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(application)
     application.include_router(auth_router)
+    application.include_router(routes_router)
 
     @application.get("/health", response_model=HealthResponse, tags=["sistem"])
     async def health() -> HealthResponse:

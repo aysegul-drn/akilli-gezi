@@ -41,3 +41,17 @@ class RateLimitedError(AppError):
 class CsrfError(AppError):
     status_code = 403
     code = "csrf_failed"
+
+
+class RouteNotFoundError(AppError):
+    """OSRM bu noktalar arasında yol bulamadı (ör. yol ağının dışında kalan nokta)."""
+
+    status_code = 422
+    code = "route_not_found"
+
+
+class RoutingUnavailableError(AppError):
+    """Rota motoru (OSRM) yanıt vermiyor ya da beklenmeyen bir yanıt döndürdü."""
+
+    status_code = 503
+    code = "routing_unavailable"

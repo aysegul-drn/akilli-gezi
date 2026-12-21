@@ -9,9 +9,14 @@ from app.core.config import get_settings
 from app.db.session import get_session
 from app.models.user import User
 from app.repositories.auth_store import RedisAuthStore
+from app.repositories.route_repository import RouteRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
 from app.services.errors import CsrfError
+from app.services.osrm import OsrmClient
+from app.services.rate_limit import RateLimiter
+from app.services.route_planner import RoutePlanner
+from app.services.route_service import RouteService
 
 
 def get_auth_service(
@@ -27,6 +32,28 @@ def get_auth_service(
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
+
+
+def get_rate_limiter(request: Request) -> RateLimiter:
+    return RateLimiter(RedisAuthStore(request.app.state.redis))
+
+
+def get_route_planner(request: Request) -> RoutePlanner:
+    settings = get_settings()
+    osrm = OsrmClient(request.app.state.http, settings.osrm_base_url)
+    return RoutePlanner(osrm=osrm, redis=request.app.state.redis, settings=settings)
+
+
+def get_route_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+    planner: Annotated[RoutePlanner, Depends(get_route_planner)],
+) -> RouteService:
+    return RouteService(repository=RouteRepository(session), session=session, planner=planner)
+
+
+RateLimiterDep = Annotated[RateLimiter, Depends(get_rate_limiter)]
+RoutePlannerDep = Annotated[RoutePlanner, Depends(get_route_planner)]
+RouteServiceDep = Annotated[RouteService, Depends(get_route_service)]
 
 
 def get_client_ip(request: Request) -> str:
