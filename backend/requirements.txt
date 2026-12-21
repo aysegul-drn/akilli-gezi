@@ -1,0 +1,10 @@
+# Çalışma zamanı bağımlılıkları (sürümler sabitlenmiştir)
+fastapi==0.115.14
+uvicorn[standard]==0.32.1
+pydantic==2.8.2
+pydantic-settings==2.4.0
+# Veritabanı (Faz 2): SQLAlchemy 2.0 async + asyncpg, Alembic migrasyonları, PostGIS tipleri
+sqlalchemy==2.0.59
+asyncpg==0.30.0
+alembic==1.13.3
+geoalchemy2==0.15.2

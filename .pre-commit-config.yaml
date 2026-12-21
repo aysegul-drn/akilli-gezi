@@ -1,0 +1,46 @@
+# Kurulum (bir kez): pip install pre-commit && pre-commit install
+# Tüm dosyalar üzerinde elle çalıştırma: pre-commit run --all-files
+#
+# Not: eslint ve prettier, frontend/node_modules içindeki sürümleri kullanır
+# (önce `cd frontend && npm ci` çalıştırın).
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        files: ^backend/
+        args: [--fix, --config, backend/pyproject.toml]
+
+  - repo: https://github.com/psf/black
+    rev: 24.10.0
+    hooks:
+      - id: black
+        files: ^backend/
+        args: [--config, backend/pyproject.toml]
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint (frontend)
+        entry: npm --prefix frontend run lint --silent --
+        language: system
+        files: ^frontend/.*\.(ts|tsx|js|mjs)$
+        pass_filenames: false
+      - id: prettier
+        name: prettier (frontend)
+        entry: npm --prefix frontend run format:check --silent --
+        language: system
+        files: ^frontend/
+        pass_filenames: false

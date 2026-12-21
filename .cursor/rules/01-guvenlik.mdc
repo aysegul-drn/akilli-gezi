@@ -1,0 +1,26 @@
+---
+description: Güvenlik ilkeleri (en yüksek öncelik)
+globs:
+alwaysApply: true
+---
+
+# Güvenlik Kuralları
+## Kimlik doğrulama
+- Şifreler yalnızca **Argon2id** ile hashlenir; düz metin veya zayıf algoritma yasak.
+- Oturum: JWT, **HttpOnly + Secure + SameSite** cookie. Token'ı localStorage'a yazma.
+- State değiştiren isteklerde **CSRF** koruması zorunlu.
+- Login/register uçlarında Redis tabanlı **rate limiting**.
+- Hata mesajları genel olsun (kullanıcı numaralandırmayı önle).
+## Girdi ve çıktı
+- Backend: tüm girdi **Pydantic v2** ile doğrulanır. Frontend: **Zod + React Hook Form**.
+- E-posta RFC 5322, telefon E.164 standardına göre doğrulanır.
+- XSS: kullanıcı girdisi sanitize edilir; `dangerouslySetInnerHTML` yasak (istisna için gerekçe şart).
+- SQL: yalnızca ORM / parametreli sorgu; string birleştirme ile SQL yasak.
+## Altyapı
+- Secret'lar `.env`'de; koda veya git geçmişine girmez. `.env.example` tutulur.
+- Docker konteynerleri **non-root**; gereksiz port açılmaz.
+- Nginx: WAF, CSP, HSTS, X-Frame-Options, TLS.
+- Ses dosyaları private bucket'ta; erişim yetki kontrollü veya imzalı URL.
+- Her PR öncesi `pip-audit` / `npm audit`. OWASP Top 10 gözden geçirilir.
+## Kod incelemesi
+- Yeni endpoint = yetkilendirme kontrolü + girdi doğrulama + rate limit değerlendirmesi.

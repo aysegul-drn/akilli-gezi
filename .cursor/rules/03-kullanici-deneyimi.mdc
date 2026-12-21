@@ -1,0 +1,17 @@
+---
+description: Kullanıcı deneyimi (UX) ilkeleri
+globs:
+alwaysApply: true
+---
+
+# Kullanıcı Deneyimi (UX) Kuralları
+- Her veri çeken ekranda **yükleme (skeleton), hata ve boş durum** tasarlanır.
+- Hata mesajları anlaşılır, eyleme yönlendiren ve Türkçe/çok dilli olur; teknik detay sızdırılmaz.
+- Formlarda anlık doğrulama, alan bazlı hata mesajı, net etiketler.
+- **Erişilebilirlik:** semantik HTML, ARIA etiketleri, klavye ile tam kullanım, yeterli renk kontrastı (WCAG AA), odak göstergeleri.
+- **Mobil öncelikli** tasarım; dokunma hedefleri en az 44px.
+- **Düşük bant genişliği:** ön yükleme stratejisi, ses için buffering göstergesi, kesintide devam.
+- **Çok dil:** tüm metinler i18n dosyalarında; metin gömülü (hardcode) yazılmaz.
+- Harita etkileşimleri akıcı olmalı; filtre değişimi anında geri bildirim vermeli.
+- Ses oynatıcı: oynat/duraklat, ileri-geri, hız, konumu hatırlama.
+- Yıkıcı işlemlerde onay adımı.

@@ -1,0 +1,31 @@
+[project]
+name = "akilli-gezi-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle hataları
+    "W",   # pycodestyle uyarıları
+    "F",   # pyflakes
+    "I",   # import sıralaması
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "S",   # bandit (güvenlik)
+    "ASYNC", # async kullanım hataları
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # testlerde assert kullanımına izin ver
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

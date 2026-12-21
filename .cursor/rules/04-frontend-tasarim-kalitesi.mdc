@@ -1,0 +1,22 @@
+---
+description: Front-End tasarım kalitesi ilkeleri
+globs:
+alwaysApply: true
+---
+
+# Front-End Tasarım Kalitesi Kuralları
+## Renk paleti (Tailwind token olarak tanımlanır, sabit hex gömme)
+- Doğa Yeşili `#1b4332` (ana)
+- Toprak Kahvesi `#8d5b4c` (ikincil)
+- Açık Yeşil Vurgu `#52b788` (vurgu/CTA)
+- Krem/Beyaz `#f8f9fa` (arka plan)
+## Tasarım sistemi
+- Tutarlı tipografi ölçeği, boşluk ölçeği (4/8px grid), köşe yuvarlaklığı ve gölge kuralları.
+- Doğa ve tarih temasına uygun, şablon görünümünden kaçınan özgün arayüz.
+- Tekrar eden UI parçaları yeniden kullanılabilir bileşen olur (Button, Card, Input, Modal, AudioPlayer, PoiCard).
+## Kod kalitesi
+- **TypeScript strict**; `any` yasak.
+- Bileşenler küçük ve tek sorumlu; ortak tipler paylaşılır.
+- Tailwind utility sınıfları; satır içi stil ve rastgele CSS yok.
+- Koyu/açık tema desteği değerlendirilir; palet kontrastı bozulmaz.
+- Harita marker'ları ve ikonlar tek stil ailesinden seçilir.

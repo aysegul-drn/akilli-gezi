@@ -1,0 +1,25 @@
+---
+description: Performans ve hız ilkeleri
+globs:
+alwaysApply: true
+---
+
+# Performans ve Hız Kuralları
+## Backend
+- Tüm I/O **async/await**; event loop'u bloklayan senkron çağrı yasak.
+- N+1 sorgu yasak (`selectinload`/`joinedload` kullan). Listelerde sayfalama zorunlu.
+- Bağlantı havuzu ayarlı olmalı.
+## Mekansal sorgular
+- Mekansal kolonlarda **GIST indeksi** zorunlu.
+- Koridor filtresi **`ST_DWithin`** ile; `geography` tipi veya doğru SRID kullanımı.
+- Yeni sorguda `EXPLAIN ANALYZE` ile indeks kullanımı doğrulanır.
+## Önbellek
+- Sık sorgulanan rota/POI verisi **Redis**'te; anahtar şeması ve **TTL** açık tanımlanır.
+- Cache invalidation stratejisi dokümante edilir.
+## Ağır işler ve medya
+- TTS üretimi ve ağır işler **Celery** kuyruğunda; istek içinde yapılmaz.
+- Ses akışı **HTTP Range (206)** destekler; uygun cache başlıkları gönderilir.
+## Frontend
+- Next.js: Server Components varsayılan; harita ve player gibi ağır bileşenler `dynamic import` ile lazy load.
+- `next/image` ile görsel optimizasyonu; gereksiz bağımlılık ekleme.
+- Hedef: Lighthouse Performance ≥ 90.
