@@ -1,3 +1,6 @@
+import Link from 'next/link';
+
+import { buttonClasses } from '@/components/ui/Button';
 import { messages } from '@/i18n/tr';
 
 export default function HomePage() {
@@ -8,6 +11,17 @@ export default function HomePage() {
       </span>
       <h1 className="text-4xl font-bold tracking-tight text-forest">{messages.home.title}</h1>
       <p className="max-w-md text-base text-earth">{messages.home.subtitle}</p>
+      <nav aria-label="Hesap" className="mt-4 flex flex-wrap justify-center gap-3">
+        <Link href="/giris" className={buttonClasses('primary')}>
+          {messages.home.loginCta}
+        </Link>
+        <Link href="/kayit" className={buttonClasses('secondary')}>
+          {messages.home.registerCta}
+        </Link>
+        <Link href="/hesap" className={buttonClasses('secondary')}>
+          {messages.home.accountCta}
+        </Link>
+      </nav>
     </main>
   );
 }
