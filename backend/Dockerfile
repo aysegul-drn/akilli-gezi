@@ -25,6 +25,9 @@ RUN groupadd --system --gid 1001 app \
 
 COPY --from=builder /opt/venv /opt/venv
 COPY --chown=app:app app ./app
+# Migrasyonlar: docker compose run --rm backend alembic upgrade head
+COPY --chown=app:app alembic.ini ./
+COPY --chown=app:app migrations ./migrations
 
 USER app
 EXPOSE 8000
