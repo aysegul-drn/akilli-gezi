@@ -11,3 +11,10 @@
     @apply bg-cream text-forest antialiased;
   }
 }
+
+@layer components {
+  /* Rota çizgisi: Leaflet SVG yolunu marka token'ı ile boyar (satır içi renk yok). */
+  .route-path {
+    @apply stroke-forest;
+  }
+}

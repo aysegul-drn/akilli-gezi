@@ -21,6 +21,9 @@ export default function HomePage() {
         <Link href="/hesap" className={buttonClasses('secondary')}>
           {messages.home.accountCta}
         </Link>
+        <Link href="/rota" className={buttonClasses('secondary')}>
+          {messages.home.routeCta}
+        </Link>
       </nav>
     </main>
   );

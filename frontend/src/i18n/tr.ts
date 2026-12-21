@@ -12,6 +12,46 @@ export const messages = {
     loginCta: 'Giriş yap',
     registerCta: 'Hesap oluştur',
     accountCta: 'Hesabım',
+    routeCta: 'Rota planla',
+  },
+  route: {
+    title: 'Rota planla',
+    description:
+      'Haritaya tıklayarak başlangıç ve bitiş noktasını seçin; isterseniz aralara durak ekleyin.',
+    mapLabel: 'Rota haritası',
+    mapLoading: 'Harita yükleniyor…',
+    mapAttribution: '© OpenStreetMap katkıcıları',
+    addCenter: 'Harita merkezini nokta olarak ekle',
+    points: {
+      heading: 'Noktalar',
+      empty: 'Henüz nokta yok. Haritaya tıklayın ya da harita merkezini ekleyin.',
+      limit: 'Bir rotada en fazla 10 nokta olabilir.',
+      start: 'Başlangıç',
+      stop: (index: number) => `Ara durak ${index}`,
+      end: 'Bitiş',
+      remove: (label: string) => `${label} noktasını kaldır`,
+    },
+    plan: {
+      submit: 'Rotayı çiz',
+      submitting: 'Rota hesaplanıyor…',
+      hint: 'Rota çizmek için en az iki nokta seçin.',
+    },
+    result: {
+      heading: 'Rota özeti',
+      distance: (km: string) => `${km} km`,
+      duration: (minutes: number) => `Yaklaşık ${minutes} dk yürüyüş`,
+    },
+    save: {
+      heading: 'Rotayı kaydet',
+      nameLabel: 'Rota adı',
+      nameHint: 'Kaydedilen rotalara hesabınızdan erişebilirsiniz.',
+      submit: 'Rotayı kaydet',
+      submitting: 'Kaydediliyor…',
+      saved: (name: string) => `“${name}” rotası kaydedildi.`,
+      checking: 'Oturum kontrol ediliyor…',
+      loginPrompt: 'Rotayı kaydetmek için giriş yapmanız gerekiyor.',
+      loginLink: 'Giriş yap',
+    },
   },
   common: {
     loading: 'Yükleniyor…',
@@ -78,6 +118,8 @@ export const messages = {
     passwordNeedsLetterAndDigit: 'Şifre harf ve rakam içermeli.',
     passwordMismatch: 'Şifreler eşleşmiyor.',
     phoneInvalid: 'Telefonu +90 555 123 45 67 biçiminde (ülke koduyla) girin.',
+    routeNameRequired: 'Rota adı zorunludur.',
+    routeNameTooLong: 'Rota adı en fazla 200 karakter olabilir.',
   },
   // Sunucu hata kodları (bkz. backend app/api/errors.py) ve istemci hataları.
   errors: {
@@ -92,6 +134,10 @@ export const messages = {
     not_authenticated: 'Bu sayfayı görmek için giriş yapmanız gerekiyor.',
     service_unavailable: 'Hizmet geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
     validation_error: 'Girdiğiniz bilgilerde hata var. Lütfen alanları kontrol edin.',
+    route_not_found:
+      'Bu noktalar arasında yürünebilir bir rota bulunamadı. Noktaları yol üzerine taşıyıp tekrar deneyin.',
+    routing_unavailable:
+      'Rota hesaplama servisine şu anda ulaşılamıyor. Lütfen birkaç dakika sonra tekrar deneyin.',
   },
 } as const;
 
