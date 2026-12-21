@@ -1,9 +1,14 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
+
+# HS256 için önerilen minimum anahtar uzunluğu (karakter).
+MIN_JWT_SECRET_LENGTH = 32
+# .env.example'daki yer tutucu değerler üretimde kabul edilmez.
+PLACEHOLDER_PREFIX = "change-me"
 
 
 class Settings(BaseSettings):
@@ -29,6 +34,39 @@ class Settings(BaseSettings):
     db_max_overflow: int = Field(default=10, ge=0, le=100)
     db_pool_recycle_seconds: int = Field(default=1800, ge=60)
     db_echo: bool = False
+
+    # --- Redis (rate limiting ve token iptal listesi) ---
+    redis_host: str = "127.0.0.1"
+    redis_port: int = Field(default=6379, ge=1, le=65535)
+    redis_db: int = Field(default=0, ge=0, le=15)
+    redis_password: SecretStr = SecretStr("")
+
+    # --- Kimlik doğrulama (Faz 3) ---
+    jwt_secret: SecretStr = SecretStr("")
+    access_token_expire_minutes: int = Field(default=60, ge=5, le=1440)
+    # Çerezler yalnızca HTTPS üzerinden gönderilir. Yerel HTTP geliştirmede false yapılabilir.
+    cookie_secure: bool = True
+    # Tarayıcıdan API'ye çağrıya izin verilen frontend kaynakları (JSON listesi).
+    cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:3000"])
+    login_max_failures: int = Field(default=5, ge=1, le=50)
+    login_window_seconds: int = Field(default=900, ge=60)
+    login_ip_limit: int = Field(default=30, ge=1)
+    register_ip_limit: int = Field(default=5, ge=1)
+    register_window_seconds: int = Field(default=3600, ge=60)
+
+    @model_validator(mode="after")
+    def _require_strong_secrets_in_production(self) -> "Settings":
+        if self.app_env != "production":
+            return self
+        secret = self.jwt_secret.get_secret_value()
+        if len(secret) < MIN_JWT_SECRET_LENGTH or secret.startswith(PLACEHOLDER_PREFIX):
+            raise ValueError(
+                f"Üretimde JWT_SECRET en az {MIN_JWT_SECRET_LENGTH} karakter olmalı "
+                "ve yer tutucu değer içermemeli"
+            )
+        if not self.cookie_secure:
+            raise ValueError("Üretimde COOKIE_SECURE=true olmalı")
+        return self
 
     @property
     def database_url(self) -> URL:
