@@ -29,5 +29,11 @@ class RouteRepository:
     async def get_by_name(self, name: str) -> Route | None:
         return await self._session.scalar(select(Route).where(Route.name == name))
 
+    async def add(self, route: Route) -> Route:
+        """Rotayı oturuma ekler ve id'sini almak için flush eder. Commit servistedir."""
+        self._session.add(route)
+        await self._session.flush()
+        return route
+
     async def count(self) -> int:
         return int(await self._session.scalar(select(func.count(Route.id))) or 0)

@@ -54,6 +54,18 @@ class Settings(BaseSettings):
     register_ip_limit: int = Field(default=5, ge=1)
     register_window_seconds: int = Field(default=3600, ge=60)
 
+    # --- Rota motoru (Faz 4) ---
+    # OSRM (yürüyüş profili) taban adresi. Compose içinde servis adıyla bağlanılır.
+    osrm_base_url: str = "http://127.0.0.1:5000"
+    osrm_timeout_seconds: float = Field(default=5.0, gt=0, le=30)
+    # Rota sonuçları Redis'te önbelleğe alınır. Anahtar sürümü, OSRM verisi değişince artırılır.
+    route_cache_ttl_seconds: int = Field(default=86400, ge=60)
+    route_cache_version: str = Field(default="v1", min_length=1, max_length=16)
+    route_plan_ip_limit: int = Field(default=30, ge=1)
+    route_plan_window_seconds: int = Field(default=60, ge=10)
+    route_save_user_limit: int = Field(default=20, ge=1)
+    route_save_window_seconds: int = Field(default=3600, ge=60)
+
     @model_validator(mode="after")
     def _require_strong_secrets_in_production(self) -> "Settings":
         if self.app_env != "production":
