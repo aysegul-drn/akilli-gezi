@@ -8,3 +8,7 @@ sqlalchemy==2.0.59
 asyncpg==0.30.0
 alembic==1.13.3
 geoalchemy2==0.15.2
+# geoalchemy2 geometri <-> Python nesnesi dönüşümü (to_shape) için
+shapely==2.0.6
+# Pydantic EmailStr doğrulaması (RFC 5322) için
+email-validator==2.2.0
