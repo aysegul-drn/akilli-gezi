@@ -1,4 +1,5 @@
-from pydantic import SecretStr
+import pytest
+from pydantic import SecretStr, ValidationError
 
 from app.core.config import Settings
 
@@ -33,3 +34,30 @@ def test_empty_password_is_not_set_on_url() -> None:
     settings = Settings(postgres_password=SecretStr(""))
 
     assert settings.database_url.password is None
+
+
+def test_production_requires_strong_jwt_secret() -> None:
+    with pytest.raises(ValidationError):
+        Settings(app_env="production", jwt_secret=SecretStr("kisa"))
+
+
+def test_production_rejects_placeholder_secret() -> None:
+    placeholder = "change-me-" + "x" * 40
+
+    with pytest.raises(ValidationError):
+        Settings(app_env="production", jwt_secret=SecretStr(placeholder))
+
+
+def test_production_requires_secure_cookies() -> None:
+    with pytest.raises(ValidationError):
+        Settings(
+            app_env="production",
+            jwt_secret=SecretStr("g" * 48),
+            cookie_secure=False,
+        )
+
+
+def test_development_allows_missing_secret_for_local_tooling() -> None:
+    settings = Settings(app_env="development", jwt_secret=SecretStr(""))
+
+    assert settings.jwt_secret.get_secret_value() == ""

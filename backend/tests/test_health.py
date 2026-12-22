@@ -18,6 +18,8 @@ def test_docs_disabled_in_production(monkeypatch) -> None:
     from app.core import config
 
     monkeypatch.setenv("APP_ENV", "production")
+    # Üretim ayarları güçlü JWT anahtarı ve güvenli çerez ister (bkz. Settings).
+    monkeypatch.setenv("JWT_SECRET", "uretim-testi-anahtari-" + "k" * 32)
     config.get_settings.cache_clear()
     try:
         client = TestClient(create_app())

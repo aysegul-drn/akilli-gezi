@@ -12,3 +12,7 @@ geoalchemy2==0.15.2
 shapely==2.0.6
 # Pydantic EmailStr doğrulaması (RFC 5322) için
 email-validator==2.2.0
+# Kimlik doğrulama (Faz 3): Argon2id şifre hashleme, JWT, Redis (rate limiting, iptal listesi)
+argon2-cffi==23.1.0
+PyJWT==2.10.1
+redis==5.2.1

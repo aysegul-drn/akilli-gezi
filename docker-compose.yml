@@ -76,6 +76,8 @@ services:
       # (.env'deki POSTGRES_PORT, ana makinedeki host portudur).
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -88,6 +90,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        # Tarayıcı API'ye doğrudan bağlanır; değer build sırasında gömülür.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
