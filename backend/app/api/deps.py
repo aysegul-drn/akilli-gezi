@@ -9,9 +9,11 @@ from app.core.config import get_settings
 from app.db.session import get_session
 from app.models.user import User
 from app.repositories.auth_store import RedisAuthStore
+from app.repositories.poi_repository import PoiRepository
 from app.repositories.route_repository import RouteRepository
 from app.repositories.user_repository import UserRepository
 from app.services.auth_service import AuthService
+from app.services.corridor_service import CorridorPoiService
 from app.services.errors import CsrfError
 from app.services.osrm import OsrmClient
 from app.services.rate_limit import RateLimiter
@@ -51,9 +53,22 @@ def get_route_service(
     return RouteService(repository=RouteRepository(session), session=session, planner=planner)
 
 
+def get_corridor_service(
+    request: Request,
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> CorridorPoiService:
+    return CorridorPoiService(
+        routes=RouteRepository(session),
+        pois=PoiRepository(session),
+        redis=request.app.state.redis,
+        settings=get_settings(),
+    )
+
+
 RateLimiterDep = Annotated[RateLimiter, Depends(get_rate_limiter)]
 RoutePlannerDep = Annotated[RoutePlanner, Depends(get_route_planner)]
 RouteServiceDep = Annotated[RouteService, Depends(get_route_service)]
+CorridorServiceDep = Annotated[CorridorPoiService, Depends(get_corridor_service)]
 
 
 def get_client_ip(request: Request) -> str:

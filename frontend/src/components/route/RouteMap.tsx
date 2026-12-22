@@ -6,10 +6,11 @@ import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 
 import { messages } from '@/i18n/tr';
+import type { CorridorPoi } from '@/lib/api/pois';
 import { MAP_TILE_URL } from '@/lib/config';
 import { pointRole, type LatLng, type RoutePoint } from '@/lib/route/points';
 
-import { createPointIcon } from './mapIcons';
+import { createPoiIcon, createPointIcon } from './mapIcons';
 
 const copy = messages.route;
 
@@ -22,6 +23,7 @@ interface RouteMapProps {
   points: RoutePoint[];
   labels: string[];
   path: LatLng[] | null;
+  pois: CorridorPoi[];
   onAddPoint: (point: LatLng) => void;
   onViewChange: (center: LatLng) => void;
 }
@@ -34,6 +36,7 @@ export default function RouteMap({
   points,
   labels,
   path,
+  pois,
   onAddPoint,
   onViewChange,
 }: RouteMapProps) {
@@ -41,6 +44,7 @@ export default function RouteMap({
   const mapRef = useRef<L.Map | null>(null);
   const markerLayerRef = useRef<L.LayerGroup | null>(null);
   const pathLayerRef = useRef<L.LayerGroup | null>(null);
+  const poiLayerRef = useRef<L.LayerGroup | null>(null);
   // Harita olayları her zaman en güncel geri çağrıları kullanır (yeniden kurulum gerektirmez).
   const handlersRef = useRef({ onAddPoint, onViewChange });
 
@@ -62,6 +66,7 @@ export default function RouteMap({
     L.tileLayer(MAP_TILE_URL, { maxZoom: 19, attribution: copy.mapAttribution }).addTo(map);
     markerLayerRef.current = L.layerGroup().addTo(map);
     pathLayerRef.current = L.layerGroup().addTo(map);
+    poiLayerRef.current = L.layerGroup().addTo(map);
 
     const enableWheelZoom = () => map.scrollWheelZoom.enable();
     const disableWheelZoom = () => map.scrollWheelZoom.disable();
@@ -87,6 +92,7 @@ export default function RouteMap({
       mapRef.current = null;
       markerLayerRef.current = null;
       pathLayerRef.current = null;
+      poiLayerRef.current = null;
     };
   }, []);
 
@@ -115,6 +121,20 @@ export default function RouteMap({
     }).addTo(layer);
     map.fitBounds(line.getBounds(), { padding: FIT_PADDING });
   }, [path]);
+
+  // Koridor POI katmanı: işaretçiler etkileşimsizdir; ayrıntı listede klavyeyle erişilir.
+  useEffect(() => {
+    const layer = poiLayerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+    pois.forEach((poi) => {
+      L.marker(toTuple(poi.location), {
+        icon: createPoiIcon(poi.category, poi.name),
+        interactive: false,
+        keyboard: false,
+      }).addTo(layer);
+    });
+  }, [pois]);
 
   return (
     <div

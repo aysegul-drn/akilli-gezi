@@ -6,6 +6,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { messages } from '@/i18n/tr';
 import { getErrorMessage } from '@/lib/api/errors';
+import type { CorridorPoi } from '@/lib/api/pois';
 import { planRoute, type PlannedRoute, type SavedRoute } from '@/lib/api/routes';
 import {
   isSameLocation,
@@ -16,10 +17,15 @@ import {
   type RoutePoint,
 } from '@/lib/route/points';
 
+import { CorridorPanel } from './CorridorPanel';
 import { PointList } from './PointList';
 import { RouteSaveForm } from './RouteSaveForm';
+import { useCorridorPois } from './useCorridorPois';
 
 const copy = messages.route;
+
+// Harita için sabit boş dizi: her render'da yeni dizi, POI katmanını gereksiz yeniden çizerdi.
+const NO_POIS: CorridorPoi[] = [];
 
 function MapPlaceholder() {
   return (
@@ -68,6 +74,8 @@ export function RoutePlanner() {
   const [planning, setPlanning] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedRoute | null>(null);
+  const corridor = useCorridorPois(saved?.id ?? null);
+  const corridorPois = corridor.view.status === 'ready' ? corridor.view.page.items : NO_POIS;
   // Her değişiklikte artar; eski bir rota isteğinin geç gelen yanıtı yok sayılır.
   const planToken = useRef(0);
   const nextPointId = useRef(1);
@@ -134,6 +142,7 @@ export function RoutePlanner() {
           points={points}
           labels={labels}
           path={plan?.path ?? null}
+          pois={corridorPois}
           onAddPoint={addPoint}
           onViewChange={(center) => {
             viewCenter.current = center;
@@ -184,6 +193,21 @@ export function RoutePlanner() {
               </p>
             ) : null}
             <RouteSaveForm stops={stops} onSaved={(route) => setSaved(route)} />
+          </section>
+        ) : null}
+
+        {saved ? (
+          <section aria-labelledby="route-corridor-heading" className="flex flex-col gap-3">
+            <h2 id="route-corridor-heading" className="text-base font-semibold text-forest">
+              {copy.corridor.heading}
+            </h2>
+            <p className="text-sm text-earth">{copy.corridor.description}</p>
+            <CorridorPanel
+              filters={corridor.filters}
+              onFiltersChange={corridor.setFilters}
+              view={corridor.view}
+              onRetry={corridor.retry}
+            />
           </section>
         ) : null}
       </aside>

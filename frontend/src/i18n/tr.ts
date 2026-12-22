@@ -52,6 +52,39 @@ export const messages = {
       loginPrompt: 'Rotayı kaydetmek için giriş yapmanız gerekiyor.',
       loginLink: 'Giriş yap',
     },
+    corridor: {
+      heading: 'Rota koridorundaki yerler',
+      description:
+        'Kaydettiğiniz rotanın yakınındaki kafe, restoran ve ilgi noktaları rota boyunca sıralanır.',
+      filtersHeading: 'Filtreler',
+      categoriesLegend: 'Kategoriler',
+      selectAll: 'Tümünü seç',
+      clearAll: 'Temizle',
+      distanceLegend: 'Rotaya uzaklık',
+      loading: 'Yerler yükleniyor…',
+      count: (n: number) => `${n} yer bulundu`,
+      empty: 'Bu filtrelerle rota koridorunda yer bulunamadı. Mesafeyi artırmayı deneyin.',
+      noCategory: 'Yerleri listelemek için en az bir kategori seçin.',
+      limitNote:
+        'Yalnızca ilk sonuçlar gösteriliyor. Mesafeyi azaltarak listeyi daraltabilirsiniz.',
+      distance: (meters: number) => `${Math.round(meters)} m`,
+    },
+  },
+  poi: {
+    categories: {
+      cafe: 'Kafe',
+      restaurant: 'Restoran',
+      historic_site: 'Tarihi alan',
+      hotel: 'Otel',
+      camp_site: 'Kamp alanı',
+      water_source: 'Su kaynağı',
+      rest_area: 'Dinlenme alanı',
+    },
+    distances: [
+      { value: 100, label: '100 m' },
+      { value: 300, label: '300 m' },
+      { value: 1000, label: '1 km' },
+    ],
   },
   common: {
     loading: 'Yükleniyor…',
@@ -132,6 +165,7 @@ export const messages = {
       'Çok fazla deneme yapıldı. Güvenliğiniz için lütfen bir süre sonra tekrar deneyin.',
     csrf_failed: 'Oturum doğrulanamadı. Sayfayı yenileyip tekrar deneyin.',
     not_authenticated: 'Bu sayfayı görmek için giriş yapmanız gerekiyor.',
+    not_found: 'Rota bulunamadı. Rotayı yeniden kaydedip tekrar deneyin.',
     service_unavailable: 'Hizmet geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
     validation_error: 'Girdiğiniz bilgilerde hata var. Lütfen alanları kontrol edin.',
     route_not_found:
