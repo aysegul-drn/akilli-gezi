@@ -66,6 +66,14 @@ class Settings(BaseSettings):
     route_save_user_limit: int = Field(default=20, ge=1)
     route_save_window_seconds: int = Field(default=3600, ge=60)
 
+    # --- Koridor POI servisi (Faz 5) ---
+    # Koridor sonuçları Redis'te önbelleğe alınır.
+    # POI verisi değişince `poi_cache_version` artırılır.
+    poi_cache_ttl_seconds: int = Field(default=900, ge=60)
+    poi_cache_version: str = Field(default="v1", min_length=1, max_length=16)
+    corridor_user_limit: int = Field(default=120, ge=1)
+    corridor_window_seconds: int = Field(default=60, ge=10)
+
     @model_validator(mode="after")
     def _require_strong_secrets_in_production(self) -> "Settings":
         if self.app_env != "production":

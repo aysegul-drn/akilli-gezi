@@ -29,6 +29,11 @@ class RouteRepository:
     async def get_by_name(self, name: str) -> Route | None:
         return await self._session.scalar(select(Route).where(Route.name == name))
 
+    async def exists_for_owner(self, route_id: int, owner_id: int) -> bool:
+        """Rota var ve bu kullanıcıya ait mi? Yalnızca kimlik sorgusu (duraklar yüklenmez)."""
+        stmt = select(Route.id).where(Route.id == route_id, Route.owner_id == owner_id)
+        return await self._session.scalar(stmt) is not None
+
     async def add(self, route: Route) -> Route:
         """Rotayı oturuma ekler ve id'sini almak için flush eder. Commit servistedir."""
         self._session.add(route)
