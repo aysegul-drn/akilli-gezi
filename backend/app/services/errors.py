@@ -55,3 +55,38 @@ class RoutingUnavailableError(AppError):
 
     status_code = 503
     code = "routing_unavailable"
+
+
+class AudioTextTooLongError(AppError):
+    """Seslendirilecek metin izin verilen maksimum karakter sınırını aşıyor."""
+
+    status_code = 422
+    code = "audio_text_too_long"
+
+
+class AudioTextEmptyError(AppError):
+    """Durak için seslendirilecek metin bulunamadı."""
+
+    status_code = 422
+    code = "audio_text_empty"
+
+
+class UnsupportedVoiceError(AppError):
+    """Seçilen ses profili bu dil veya TTS sağlayıcısı için desteklenmiyor."""
+
+    status_code = 422
+    code = "unsupported_voice"
+
+
+class TtsProviderError(AppError):
+    """TTS sağlayıcısı ses üretiminde hata döndürdü."""
+
+    status_code = 503
+    code = "tts_unavailable"
+
+
+class StorageError(AppError):
+    """Nesne depolama (MinIO/S3) işlemi başarısız oldu."""
+
+    status_code = 503
+    code = "storage_unavailable"

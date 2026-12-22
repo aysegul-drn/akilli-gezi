@@ -22,6 +22,11 @@ class PoiRepository:
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
+    async def get_by_id(self, poi_id: int) -> Poi | None:
+        stmt = select(Poi).options(selectinload(Poi.translations)).where(Poi.id == poi_id)
+        result = await self._session.scalars(stmt)
+        return result.one_or_none()
+
     async def list_pois(
         self,
         *,

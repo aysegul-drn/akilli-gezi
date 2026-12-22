@@ -8,6 +8,7 @@ from pydantic import BaseModel
 
 from app.api.cookies import CSRF_HEADER_NAME
 from app.api.errors import register_exception_handlers
+from app.api.v1.audio_guides import router as audio_guides_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.routes import router as routes_router
 from app.core.cache import create_redis
@@ -67,6 +68,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(application)
     application.include_router(auth_router)
     application.include_router(routes_router)
+    application.include_router(audio_guides_router)
 
     @application.get("/health", response_model=HealthResponse, tags=["sistem"])
     async def health() -> HealthResponse:

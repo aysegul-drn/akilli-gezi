@@ -86,6 +86,24 @@ export const messages = {
       { value: 1000, label: '1 km' },
     ],
   },
+  audioGuide: {
+    generate: 'Sesli rehber oluştur',
+    regenerate: 'Tekrar dene',
+    refresh: 'Durumu yenile',
+    generating: 'Kuyruğa alınıyor…',
+    localeLabel: 'Anlatım dili',
+    locales: {
+      tr: 'Türkçe',
+      en: 'English',
+    },
+    statuses: {
+      pending: 'Sırada',
+      processing: 'Üretiliyor…',
+      done: 'Hazır',
+      failed: 'Başarısız',
+    },
+    duration: (seconds: number) => `${seconds} sn`,
+  },
   common: {
     loading: 'Yükleniyor…',
     retry: 'Tekrar dene',
@@ -172,6 +190,11 @@ export const messages = {
       'Bu noktalar arasında yürünebilir bir rota bulunamadı. Noktaları yol üzerine taşıyıp tekrar deneyin.',
     routing_unavailable:
       'Rota hesaplama servisine şu anda ulaşılamıyor. Lütfen birkaç dakika sonra tekrar deneyin.',
+    audio_text_too_long: 'Durak metni sesli rehber için çok uzun.',
+    audio_text_empty: 'Bu durak için seslendirilecek metin bulunamadı.',
+    unsupported_voice: 'Seçilen ses profili bu dil için desteklenmiyor.',
+    tts_unavailable: 'Ses üretim servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.',
+    storage_unavailable: 'Ses depolama servisine şu anda ulaşılamıyor. Lütfen daha sonra tekrar deneyin.',
   },
 } as const;
 

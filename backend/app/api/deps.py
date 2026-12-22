@@ -8,10 +8,12 @@ from app.api.cookies import ACCESS_COOKIE_NAME, CSRF_COOKIE_NAME, CSRF_HEADER_NA
 from app.core.config import get_settings
 from app.db.session import get_session
 from app.models.user import User
+from app.repositories.audio_guide_repository import AudioGuideRepository
 from app.repositories.auth_store import RedisAuthStore
 from app.repositories.poi_repository import PoiRepository
 from app.repositories.route_repository import RouteRepository
 from app.repositories.user_repository import UserRepository
+from app.services.audio_guide_service import AudioGuideService, TaskDispatcher
 from app.services.auth_service import AuthService
 from app.services.corridor_service import CorridorPoiService
 from app.services.errors import CsrfError
@@ -19,6 +21,8 @@ from app.services.osrm import OsrmClient
 from app.services.rate_limit import RateLimiter
 from app.services.route_planner import RoutePlanner
 from app.services.route_service import RouteService
+from app.services.storage import S3AudioStorage
+from app.workers.tasks import dispatch_audio_generation
 
 
 def get_auth_service(
@@ -65,10 +69,29 @@ def get_corridor_service(
     )
 
 
+def get_audio_guide_service(
+    session: Annotated[AsyncSession, Depends(get_session)],
+) -> AudioGuideService:
+    settings = get_settings()
+    return AudioGuideService(
+        guides=AudioGuideRepository(session),
+        pois=PoiRepository(session),
+        session=session,
+        storage=S3AudioStorage(settings),
+        settings=settings,
+    )
+
+
+def get_audio_task_dispatcher() -> TaskDispatcher:
+    return dispatch_audio_generation
+
+
 RateLimiterDep = Annotated[RateLimiter, Depends(get_rate_limiter)]
 RoutePlannerDep = Annotated[RoutePlanner, Depends(get_route_planner)]
 RouteServiceDep = Annotated[RouteService, Depends(get_route_service)]
 CorridorServiceDep = Annotated[CorridorPoiService, Depends(get_corridor_service)]
+AudioGuideServiceDep = Annotated[AudioGuideService, Depends(get_audio_guide_service)]
+AudioTaskDispatcherDep = Annotated[TaskDispatcher, Depends(get_audio_task_dispatcher)]
 
 
 def get_client_ip(request: Request) -> str:

@@ -74,6 +74,23 @@ class Settings(BaseSettings):
     corridor_user_limit: int = Field(default=120, ge=1)
     corridor_window_seconds: int = Field(default=60, ge=10)
 
+    # --- Sesli rehber / TTS, Celery ve MinIO/S3 (Faz 6) ---
+    tts_provider: Literal["edge", "openai"] = "edge"
+    openai_api_key: SecretStr = SecretStr("")
+    openai_tts_model: str = "tts-1"
+    tts_max_text_length: int = Field(default=4000, ge=100, le=10000)
+    tts_timeout_seconds: float = Field(default=30.0, gt=0, le=120)
+    s3_endpoint_url: str = "http://127.0.0.1:9000"
+    s3_access_key: SecretStr = SecretStr("")
+    s3_secret_key: SecretStr = SecretStr("")
+    s3_bucket: str = "audio-guides"
+    s3_region: str = "us-east-1"
+    s3_presigned_expire_seconds: int = Field(default=3600, ge=60, le=86400)
+    celery_task_max_retries: int = Field(default=3, ge=0, le=10)
+    celery_task_retry_backoff_seconds: int = Field(default=5, ge=1, le=300)
+    audio_generate_user_limit: int = Field(default=20, ge=1)
+    audio_generate_window_seconds: int = Field(default=3600, ge=60)
+
     @model_validator(mode="after")
     def _require_strong_secrets_in_production(self) -> "Settings":
         if self.app_env != "production":
@@ -99,6 +116,13 @@ class Settings(BaseSettings):
             port=self.postgres_port,
             database=self.postgres_db,
         )
+
+    @property
+    def redis_url(self) -> str:
+        """Celery broker/backend için Redis bağlantı adresi."""
+        password = self.redis_password.get_secret_value()
+        auth = f":{password}@" if password else ""
+        return f"redis://{auth}{self.redis_host}:{self.redis_port}/{self.redis_db}"
 
 
 @lru_cache

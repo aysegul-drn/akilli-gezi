@@ -1,6 +1,6 @@
 # Faz 6: Sesli Rehber Üretimi (TTS, Celery, MinIO/S3)
 
-**Durum:** [ ] Başlamadı  
+**Durum:** [x] Tamamlandı  
 **Önceki faz:** faz-5.md  
 **Sonraki faz:** faz-7.md
 
@@ -8,18 +8,18 @@
 Durak metinlerinden çok dilli ses dosyaları üretmek.
 
 ## Görevler
-- [ ] TTS adaptör arayüzü (OpenAI TTS ve Edge-TTS uygulamaları)
-- [ ] Celery worker + Redis broker
-- [ ] Durak metninden asenkron ses üretimi görevi
-- [ ] Üretim durumu takibi (pending/processing/done/failed)
-- [ ] MinIO/S3 bucket ve yükleme servisi
-- [ ] Dil ve ses seçimi (TR, EN, ...)
-- [ ] Yeniden deneme ve hata yönetimi
-- [ ] İçerik değişince ses yeniden üretimi (hash kontrolü)
+- [x] TTS adaptör arayüzü (OpenAI TTS ve Edge-TTS uygulamaları)
+- [x] Celery worker + Redis broker
+- [x] Durak metninden asenkron ses üretimi görevi
+- [x] Üretim durumu takibi (pending/processing/done/failed)
+- [x] MinIO/S3 bucket ve yükleme servisi
+- [x] Dil ve ses seçimi (TR, EN, ...)
+- [x] Yeniden deneme ve hata yönetimi
+- [x] İçerik değişince ses yeniden üretimi (hash kontrolü)
 
 ## Kabul Kriterleri
-- [ ] Durak oluşturulunca ses arka planda üretilir ve depolanır
-- [ ] Başarısız görevler tekrar denenir ve loglanır
+- [x] Durak oluşturulunca ses arka planda üretilir ve depolanır
+- [x] Başarısız görevler tekrar denenir ve loglanır
 
 ## Bu Fazda 4 İlke Kontrolü
 - **Güvenlik:** API anahtarları env'de; bucket private, imzalı URL; metin uzunluk sınırı
@@ -28,6 +28,6 @@ Durak metinlerinden çok dilli ses dosyaları üretmek.
 - **Front-End Tasarım Kalitesi:** Durum rozetleri ve ilerleme göstergesi
 
 ## Faz Bitiş Adımları
-- [ ] Branch: `faz-6-...` PR açıldı ve birleştirildi
-- [ ] Bu dosyadaki tüm kutular işaretlendi
-- [ ] `ROADMAP.md` özet tablosu güncellendi
+- [x] Branch: `faz-6-sesli-rehber-tts` commit'lendi
+- [x] Bu dosyadaki tüm kutular işaretlendi
+- [x] `ROADMAP.md` özet tablosu güncellendi

@@ -49,7 +49,7 @@ Ayrıntılı kurallar: `.cursor/rules/` klasörü.
 | 3 | Kimlik Doğrulama ve Oturum Güvenliği | [faz-3.md](roadmap/faz-3.md) | [~] |
 | 4 | Harita ve Rota Motoru (OSRM) | [faz-4.md](roadmap/faz-4.md) | [~] |
 | 5 | Koridor POI Servisi (`ST_DWithin`) | [faz-5.md](roadmap/faz-5.md) | [~] |
-| 6 | Sesli Rehber Üretimi (TTS, Celery, MinIO/S3) | [faz-6.md](roadmap/faz-6.md) | [ ] |
+| 6 | Sesli Rehber Üretimi (TTS, Celery, MinIO/S3) | [faz-6.md](docs/faz-6.md) | [x] |
 | 7 | Audio Player ve HTTP Range Streaming | [faz-7.md](roadmap/faz-7.md) | [ ] |
 | 8 | Harici Entegrasyonlar: Otel, Araç Kiralama, GTFS/İETT | [faz-8.md](roadmap/faz-8.md) | [ ] |
 | 9 | Güvenlik Sertleştirme (Nginx, WAF, CSP, TLS) | [faz-9.md](roadmap/faz-9.md) | [ ] |
